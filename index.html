@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGSAR: Obligation-Guided Set-Aware Retrieval for Auditing Decision-Material Evidence in Public Filings · AAAI 2027</title>
+  <meta name="description" content="OGSAR checks which disclosures a financial question requires, then trades redundant passages for missing evidence within the same budget.">
+  <meta name="theme-color" content="#0f716b">
+  <link rel="canonical" href="https://xanderzhou2022.site/AAAI2027_OGSAR/">
+  <meta property="og:title" content="OGSAR: Obligation-Guided Set-Aware Retrieval for Auditing Decision-Material Evidence in Public Filings">
+  <meta property="og:description" content="OGSAR checks which disclosures a financial question requires, then trades redundant passages for missing evidence within the same budget.">
+  <meta property="og:image" content="https://xanderzhou2022.site/AAAI2027_OGSAR/assets/overview.png">
+  <meta property="og:url" content="https://xanderzhou2022.site/AAAI2027_OGSAR/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="OGSAR: Obligation-Guided Set-Aware Retrieval for Auditing Decision-Material Evidence in Public Filings">
+  <meta name="citation_author" content="Yixi Zhou">
+  <meta name="citation_author" content="Jiayi Yin">
+  <meta name="citation_author" content="Xiangyi He">
+  <meta name="citation_author" content="Zhiqiao Guo">
+  <meta name="citation_author" content="Yi Song">
+  <meta name="citation_author" content="Haipeng Zhang">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Second Workshop on New Frontiers in Information Retrieval (FrontierIR) at AAAI 2027">
+  <meta name="citation_pdf_url" content="https://xanderzhou2022.site/AAAI2027_OGSAR/assets/paper.pdf">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/x-bibtex" href="assets/citation.bib" title="BibTeX">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="static/fonts/outfit-latin.woff2">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body id="top">
+<a href="#overview" class="skip">Skip to overview</a>
+<nav class="navbar" aria-label="Paper sections">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item brand-mark" href="#top">
+        <img src="static/images/favicon.svg" alt="" width="28" height="28"> OGSAR
+      </a>
+      <button type="button" class="navbar-burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navbar" data-target="main-navbar">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="main-navbar" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#overview">Overview</a>
+        <a class="navbar-item" href="#method">Method</a>
+        <a class="navbar-item" href="#results">Results</a>
+        <a class="navbar-item" href="#BibTeX">BibTeX</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main>
+  <header class="hero publication-header">
+    <div class="hero-body has-text-centered">
+      <p class="publication-kicker">AAAI 2027 <span>·</span> FrontierIR Workshop</p>
+      <h1 class="publication-title"><span class="project-wordmark">OGSAR<span class="sr-only">:</span></span> Obligation-Guided Set-Aware Retrieval for Auditing Decision-Material Evidence in Public Filings</h1>
+      <div class="publication-authors">
+        <span class="author-block"><a href="https://xanderzhou2022.site/">Yixi Zhou</a><sup>1,3,*</sup>,</span>
+        <span class="author-block">Jiayi Yin<sup>2,*</sup>,</span>
+        <span class="author-block">Xiangyi He<sup>3</sup>,</span>
+        <span class="author-block">Zhiqiao Guo<sup>3</sup>,</span>
+        <span class="author-block">Yi Song<sup>3,4</sup>,</span>
+        <span class="author-block">Haipeng Zhang<sup>3,†</sup></span>
+
+      </div>
+      <div class="publication-affiliations">
+        <span><sup>1</sup> Hong Kong Baptist University</span>
+        <span><sup>2</sup> University of Wisconsin–Madison</span>
+        <span><sup>3</sup> ShanghaiTech University</span>
+        <span><sup>4</sup> University of Pennsylvania</span>
+
+      </div>
+      <div class="publication-notes"><span><sup>*</sup> Equal contribution</span> <span><sup>†</sup> Corresponding author</span></div>
+      <div class="publication-links">
+        <a class="button is-rounded primary" href="assets/paper.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h4M8 16h8"/></svg>Paper PDF</a>
+
+        <a class="button is-rounded" href="https://github.com/XanderZhou2022/AAAI2027_OGSAR"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.52 7.52 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+GitHub</a>
+        <a class="button is-rounded" href="#BibTeX"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M4 5h6v7c0 4-2 6-5 7m-1-14v7h6M14 5h6v7c0 4-2 6-5 7m-1-14v7h6"/></svg>Cite</a>
+      </div>
+      <p class="hero-summary">OGSAR checks which disclosures a financial question requires, then trades redundant passages for missing evidence within the same budget.</p>
+    </div>
+  </header>
+
+  <figure class="teaser">
+    <a href="assets/overview.png" aria-label="Enlarge figure. OGSAR turns a question about a 10-K or 10-Q filing into an evidence checklist, retrieves and labels candidate passages, selects a set, then checks for omissions and revises the selection." class="figure-panel">
+      <img src="assets/overview.png" alt="OGSAR turns a question about a 10-K or 10-Q filing into an evidence checklist, retrieves and labels candidate passages, selects a set, then checks for omissions and revises the selection." width="2540" height="1415">
+      <span class="expand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M10 6v8M6 10h8M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></span>
+    </a>
+    <figcaption>The five stages of OGSAR. The final pass targets gaps in the selected evidence before the assistant makes a judgment.</figcaption>
+  </figure>
+  <section id="overview" class="section reading">
+    <h2>Overview</h2>
+    <p>Did a company meet its loan covenant? An assistant can cite the reported ratio accurately and still miss the threshold needed to answer. Decision-Material Evidence Retrieval (D-MER) turns each question into a checklist of evidence requirements, called obligations. Reviewers identified 971 obligations across 160 questions about U.S. SEC filings and marked the groups of passages that satisfy them. Of those groups, 67.6% require two or three passages together.</p>
+    <p class="former">The earlier title was <em>Grounded but Incomplete: Decision-Material Evidence Retrieval for AI Assistants for Public Filings</em>.</p>
+  </section>
+  <section id="method" class="section method-section">
+    <div class="content-width">
+      <h2>How OGSAR assembles the evidence</h2>
+      <ol class="feature-grid">
+        <li><span class="index" aria-hidden="true">01</span><h3>Define the checklist</h3><p>A language model reads the question and filing metadata, predicts which disclosures matter, and writes a search query for each requirement.</p></li>
+        <li><span class="index" aria-hidden="true">02</span><h3>Assemble the evidence</h3><p>OGSAR retrieves and labels passages, then selects those that fill gaps in the growing set. A reported ratio and its contractual threshold make a useful pair.</p></li>
+        <li><span class="index" aria-hidden="true">03</span><h3>Repair omissions</h3><p>A final check flags missing facts or perspectives. OGSAR searches the same pool again and rebuilds the set within the original passage limit.</p></li>
+
+      </ol>
+    </div>
+  </section>
+  <section id="results" class="section reading">
+    <p class="eyebrow">Results</p>
+    <h2>One repair pass raised full coverage from 82 to 93 questions</h2>
+    <p>At a budget of 20 passages, OGSAR with repair retrieved every required disclosure for 58.13% of questions, up from 51.25% in a single pass. At 10 passages, repair led all methods using predicted obligations, reaching 20.00% compared with 12.50% for Completion-Aware selection.</p>
+    <table >
+      <caption>Share of the 160 audited questions for which the selected passages satisfied every obligation (All-O). Each method chose from the same 30 candidates per question. See Table 3.</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">10 passages</th><th scope="col">20 passages</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dense retrieval</th><td>4.38%</td><td>32.50%</td></tr>
+        <tr><th scope="row">Completion-Aware</th><td>12.50%</td><td>61.88%</td></tr>
+        <tr><th scope="row">OGSAR</th><td>13.75%</td><td>51.25%</td></tr>
+        <tr><th scope="row">OGSAR + Repair</th><td>20.00%</td><td>58.13%</td></tr>
+
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section reading" id="BibTeX">
+    <div class="citation-bar">
+      <h2>BibTeX</h2>
+      <a class="cite-btn" href="assets/citation.bib" download="OGSAR.bib"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>.bib</a>
+      <button class="cite-btn" type="button" data-copy-target="bibtex-code"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M9 9H21V21H9zM15 6V3H3v12h3"/></svg><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code id="bibtex-code">@inproceedings{zhou-etal-2027-ogsar,
+  title = {{OGSAR}: Obligation-Guided Set-Aware Retrieval for Auditing Decision-Material Evidence in Public Filings},
+  author = {Zhou, Yixi and Yin, Jiayi and He, Xiangyi and Guo, Zhiqiao and Song, Yi and Zhang, Haipeng},
+  booktitle = {Second Workshop on New Frontiers in Information Retrieval (FrontierIR) at AAAI 2027},
+  year = {2027},
+  month = feb,
+  address = {Montreal, Canada},
+  url = {https://xanderzhou2022.site/AAAI2027_OGSAR/}
+}</code></pre>
+  </section>
+</main>
+<footer>
+  <a href="https://xanderzhou2022.site/">Yixi Zhou</a>
+  <a href="mailto:yxzhou@comp.hkbu.edu.hk">yxzhou@comp.hkbu.edu.hk</a>
+  <a href="https://github.com/XanderZhou2022/AAAI2027_OGSAR">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</footer>
+<button id="scroll-top-button" type="button" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+<dialog id="viewer" aria-label="Enlarged figure">
+  <form method="dialog"><a id="original" target="_blank" rel="noopener">Original <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button aria-label="Close figure"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="zoom-area"><img alt=""></div>
+</dialog>
+</body>
+</html>
